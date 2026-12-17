@@ -1,0 +1,419 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+@theme {
+  --color-offwhite: #FAF7F2;
+  --color-navy: #1E2A3E;
+  --color-navy-deep: #141D2B;
+  --color-burgundy: #5D1E20;
+  --color-burgundy-dark: #491618;
+  --color-sand: #E9D5B8;
+  --color-sand-soft: #F3E9DA;
+  --color-sand-line: #DFC9A8;
+  --color-terracotta: #B8632E;
+  --color-olive: #A18C5D;
+
+  --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    background-color: #FAF7F2;
+    color: #1E2A3E;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: #1E2A3E;
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 16;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+/* Flat editorial paper — no grain, no filters: one uniform cream tone everywhere */
+.editorial-paper {
+  background-color: #FAF7F2;
+  background-image: none;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #DFC9A8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A18C5D;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Equalizer bars for soundtrack badge */
+@keyframes eq-bar-1 {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+@keyframes eq-bar-2 {
+  0%, 100% { transform: scaleY(0.95); }
+  45% { transform: scaleY(0.28); }
+  80% { transform: scaleY(0.75); }
+}
+@keyframes eq-bar-3 {
+  0%, 100% { transform: scaleY(0.45); }
+  35% { transform: scaleY(0.9); }
+  70% { transform: scaleY(0.25); }
+}
+@keyframes eq-bar-4 {
+  0%, 100% { transform: scaleY(0.28); }
+  40% { transform: scaleY(0.82); }
+  75% { transform: scaleY(0.52); }
+}
+
+@keyframes eq-bar-5 {
+  0%, 100% { transform: scaleY(0.36); }
+  30% { transform: scaleY(0.92); }
+  65% { transform: scaleY(0.22); }
+}
+
+.eq-1 {
+  transform-origin: bottom;
+  animation: eq-bar-1 calc(var(--eq-beat, 0.52s) * 1.45) ease-in-out infinite;
+}
+.eq-2 {
+  transform-origin: bottom;
+  animation: eq-bar-2 calc(var(--eq-beat, 0.52s) * 1.15) ease-in-out infinite;
+}
+.eq-3 {
+  transform-origin: bottom;
+  animation: eq-bar-3 calc(var(--eq-beat, 0.52s) * 1.65) ease-in-out infinite;
+}
+.eq-4 {
+  transform-origin: bottom;
+  animation: eq-bar-4 calc(var(--eq-beat, 0.52s) * 1.28) ease-in-out infinite;
+}
+.eq-5 {
+  transform-origin: bottom;
+  animation: eq-bar-5 calc(var(--eq-beat, 0.52s) * 1.52) ease-in-out infinite;
+}
+.eq-paused {
+  animation-play-state: paused !important;
+}
+
+/* Smooth horizontal marquee for long soundtrack badge labels (e.g. Story 18) */
+@keyframes badge-marquee {
+  0%, 10% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.badge-marquee-mask {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6px, #000 calc(100% - 10px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6px, #000 calc(100% - 10px), transparent 100%);
+}
+.badge-marquee-track {
+  display: inline-flex;
+  width: max-content;
+  animation: badge-marquee 13s linear infinite;
+}
+
+/* Continuous editorial Ken Burns camera motion (1.0 -> 1.08 with organic pan) */
+@keyframes kb-a {
+  0% { transform: scale(1) translate3d(0%, 0%, 0); }
+  50% { transform: scale(1.055) translate3d(-1.4%, -1.1%, 0); }
+  100% { transform: scale(1.08) translate3d(1.1%, -1.8%, 0); }
+}
+@keyframes kb-b {
+  0% { transform: scale(1.08) translate3d(1.4%, -1.2%, 0); }
+  50% { transform: scale(1.035) translate3d(-0.8%, 0.4%, 0); }
+  100% { transform: scale(1) translate3d(0%, 0%, 0); }
+}
+@keyframes kb-c {
+  0% { transform: scale(1) translate3d(0%, 0%, 0); }
+  50% { transform: scale(1.05) translate3d(1.5%, -0.8%, 0); }
+  100% { transform: scale(1.08) translate3d(-1.2%, -1.5%, 0); }
+}
+@keyframes kb-d {
+  0% { transform: scale(1.01) translate3d(-0.4%, 0.4%, 0); }
+  100% { transform: scale(1.08) translate3d(0.8%, -1.6%, 0); }
+}
+.kb-a {
+  animation: kb-a 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  will-change: transform;
+}
+.kb-b {
+  animation: kb-b 17s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  will-change: transform;
+}
+.kb-c {
+  animation: kb-c 15s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  will-change: transform;
+}
+.kb-d {
+  animation: kb-d 13s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  will-change: transform;
+}
+
+/* Active segmented progress bar subtle pulse (manual advance mode) */
+@keyframes story-bar-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.58; }
+}
+.animate-story-bar-pulse {
+  animation: story-bar-pulse 2s ease-in-out infinite;
+}
+
+/* Soft rising coffee steam & warm glow (Story 06) */
+@keyframes steam-rise {
+  0% { transform: translate3d(0, 14px, 0) scaleX(0.9); opacity: 0; }
+  30% { opacity: 0.5; }
+  70% { opacity: 0.28; }
+  100% { transform: translate3d(var(--steam-x, 8px), -42px, 0) scaleX(1.18); opacity: 0; }
+}
+.animate-steam {
+  animation: steam-rise var(--steam-dur, 4.6s) ease-in-out infinite;
+}
+
+@keyframes warm-breathe {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.68; transform: scale(1.06); }
+}
+.animate-warm-breathe {
+  animation: warm-breathe 5.5s ease-in-out infinite;
+}
+
+/* Editorial golden shimmer sweep (Story 08 & Story 21 #1) */
+@keyframes sheen-sweep {
+  0% { transform: translate3d(-130%, 0, 0) skewX(-18deg); opacity: 0; }
+  18% { opacity: 0.55; }
+  45% { transform: translate3d(210%, 0, 0) skewX(-18deg); opacity: 0; }
+  100% { transform: translate3d(210%, 0, 0) skewX(-18deg); opacity: 0; }
+}
+.animate-sheen {
+  animation: sheen-sweep 5.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Subtle floating tags & dust particles */
+@keyframes gentle-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--float-r0, 0deg)); }
+  50% { transform: translate3d(var(--float-x, 3px), var(--float-y, -6px), 0) rotate(var(--float-r1, 0deg)); }
+}
+.animate-gentle-float {
+  animation: gentle-float var(--float-dur, 5.4s) ease-in-out infinite;
+}
+
+/* Biometric scan line (Story 11 — slow, deliberate sweep) */
+@keyframes scan-sweep {
+  0%, 100% { top: 12%; }
+  50% { top: 86%; }
+}
+.animate-scan-sweep {
+  animation: scan-sweep 3s ease-in-out infinite;
+}
+.animate-scan-sweep-slow {
+  animation: scan-sweep 5.2s ease-in-out infinite;
+}
+
+/* Realistic LP turntable spin (Story 20) */
+.animate-vinyl-lp {
+  animation: vinyl-spin 4.2s linear infinite;
+  will-change: transform;
+}
+
+/* Subtle beat-synced pulse ring around vinyl (Story 20 — 124 BPM) */
+@keyframes beat-ring {
+  0% { transform: scale(0.96); opacity: 0.55; }
+  70% { transform: scale(1.16); opacity: 0; }
+  100% { transform: scale(1.16); opacity: 0; }
+}
+.animate-beat-ring {
+  animation: beat-ring 0.968s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Radar sweep & ring pulse (Story 25) */
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-radar-spin {
+  animation: radar-spin 6.5s linear infinite;
+}
+
+@keyframes radar-ping {
+  0% { transform: scale(0.72); opacity: 0.7; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+.animate-radar-ping {
+  animation: radar-ping 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Twinkle sparkle */
+@keyframes twinkle-soft {
+  0%, 100% { opacity: 0.3; transform: scale(0.82); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+.animate-twinkle {
+  animation: twinkle-soft var(--tw-dur, 2.6s) ease-in-out infinite;
+}
+
+/* Vinyl spin */
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-vinyl {
+  animation: vinyl-spin 14s linear infinite;
+}
+
+/* Global pause hook for all CSS-driven animations inside the Stories player */
+.story-surface[data-paused="true"] .story-anim,
+.story-surface[data-paused="true"] .kb-a,
+.story-surface[data-paused="true"] .kb-b,
+.story-surface[data-paused="true"] .kb-c,
+.story-surface[data-paused="true"] .kb-d,
+.story-surface[data-paused="true"] .animate-vinyl,
+.story-surface[data-paused="true"] .animate-vinyl-lp,
+.story-surface[data-paused="true"] .animate-beat-ring,
+.story-surface[data-paused="true"] .animate-steam,
+.story-surface[data-paused="true"] .animate-warm-breathe,
+.story-surface[data-paused="true"] .animate-sheen,
+.story-surface[data-paused="true"] .animate-gentle-float,
+.story-surface[data-paused="true"] .animate-scan-sweep,
+.story-surface[data-paused="true"] .animate-scan-sweep-slow,
+.story-surface[data-paused="true"] .animate-radar-spin,
+.story-surface[data-paused="true"] .animate-radar-ping,
+.story-surface[data-paused="true"] .animate-twinkle,
+.story-surface[data-paused="true"] .animate-story-bar-pulse {
+  animation-play-state: paused !important;
+}
+
+/* Stories player — desktop/tablet framing.
+   From 768px wide the stage becomes a large 9:14 editorial card that uses
+   nearly the full viewport height. Below 768px everything stays 100vw × 100dvh. */
+@media (min-width: 768px) {
+  .story-overlay-desktop {
+    padding: 0.75rem;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .story-frame-desktop {
+    width: auto;
+    height: min(92vh, 960px);
+    aspect-ratio: 9 / 14;
+    max-width: min(92vw, 620px);
+    padding: 0.375rem;
+    border: 1px solid rgba(233, 213, 184, 0.45);
+    background-color: #1e2a3e;
+    border-radius: 3px;
+  }
+
+  .story-surface-desktop {
+    border: 1px solid rgba(93, 30, 32, 0.5);
+  }
+
+  .story-arrow-desktop {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .story-overlay-desktop {
+    padding: 1rem;
+  }
+}
+
+/* Hide the keyboard hint when the viewport is too short to leave room for it
+   underneath the enlarged 92vh frame. */
+@media (min-width: 768px) and (max-height: 740px) {
+  .story-kbd-hint {
+    display: none !important;
+  }
+}
+
+/* Safe area helpers for mobile 100dvh stories */
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Prevent accidental text selection while holding a story */
+.story-surface {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .kb-a,
+  .kb-b,
+  .kb-c,
+  .kb-d,
+  .animate-vinyl,
+  .animate-steam,
+  .animate-warm-breathe,
+  .animate-sheen,
+  .animate-gentle-float,
+  .animate-scan-sweep,
+  .animate-scan-sweep-slow,
+  .animate-vinyl-lp,
+  .animate-beat-ring,
+  .animate-radar-spin,
+  .animate-radar-ping,
+  .animate-twinkle,
+  .animate-story-bar-pulse,
+  .eq-1,
+  .eq-2,
+  .eq-3,
+  .eq-4,
+  .eq-5,
+  .badge-marquee-track {
+    animation: none !important;
+  }
+}
